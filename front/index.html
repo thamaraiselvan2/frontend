@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Customer Management Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">
+        <span class="logo-icon">⬡</span>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">ChurnIQ</span>
+        <span class="logo-sub">Customer Intelligence</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="customers" onclick="navigate('customers')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span>Customers</span>
+      </a>
+      <a class="nav-item" data-page="health" onclick="navigate('health')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </span>
+        <span>Health Score</span>
+      </a>
+      <a class="nav-item" data-page="churn" onclick="navigate('churn')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <span>Churn Prediction</span>
+        <span class="nav-badge">4</span>
+      </a>
+      <a class="nav-item" data-page="ai" onclick="navigate('ai')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <span>AI Query Assistant</span>
+        <span class="nav-badge ai-badge">AI</span>
+      </a>
+      <a class="nav-item" data-page="report" onclick="navigate('report')">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </span>
+        <span>Weekly Report</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-block">
+        <div class="user-avatar">TK</div>
+        <div class="user-info">
+          <span class="user-name">Tom Kumar</span>
+          <span class="user-role">Admin</span>
+        </div>
+        <div class="user-status"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <span id="page-title">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="live-date"></div>
+        <button class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pages -->
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-intro">
+        <h1 class="page-heading">Overview <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">Customer health & churn intelligence — live snapshot</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:#6ee7b7;--delay:0s">
+          <div class="stat-glow"></div>
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-value" data-target="1284">0</div>
+          <div class="stat-delta up">+38 this month</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:85%;background:var(--accent)"></div></div>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+
+        <div class="stat-card" style="--accent:#34d399;--delay:0.08s">
+          <div class="stat-glow"></div>
+          <div class="stat-label">Healthy Customers</div>
+          <div class="stat-value" data-target="891">0</div>
+          <div class="stat-delta up">69.4% of total</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:69%;background:var(--accent)"></div></div>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+
+        <div class="stat-card" style="--accent:#fbbf24;--delay:0.16s">
+          <div class="stat-glow"></div>
+          <div class="stat-label">Warning Customers</div>
+          <div class="stat-value" data-target="247">0</div>
+          <div class="stat-delta neutral">19.2% of total</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:19%;background:var(--accent)"></div></div>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+
+        <div class="stat-card" style="--accent:#f87171;--delay:0.24s">
+          <div class="stat-glow"></div>
+          <div class="stat-label">High Risk Customers</div>
+          <div class="stat-value" data-target="146">0</div>
+          <div class="stat-delta down">+12 since last week</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:11%;background:var(--accent)"></div></div>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+
+        <div class="stat-card wide" style="--accent:#a78bfa;--delay:0.32s">
+          <div class="stat-glow"></div>
+          <div class="stat-label">Contracts Expiring Soon</div>
+          <div class="stat-value" data-target="63">0</div>
+          <div class="stat-delta down">Within next 30 days</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:63%;background:var(--accent)"></div></div>
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+      </div>
+
+      <!-- Mini chart area -->
+      <div class="chart-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title">Churn Risk Distribution</span>
+            <span class="chart-badge">Live</span>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 120 120">
+              <circle class="donut-bg" cx="60" cy="60" r="46"/>
+              <circle class="donut-seg seg-green" cx="60" cy="60" r="46" stroke-dasharray="200 89" stroke-dashoffset="0"/>
+              <circle class="donut-seg seg-yellow" cx="60" cy="60" r="46" stroke-dasharray="54 235" stroke-dashoffset="-200"/>
+              <circle class="donut-seg seg-red" cx="60" cy="60" r="46" stroke-dasharray="35 254" stroke-dashoffset="-254"/>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct">69%</span>
+              <span class="donut-lbl">Healthy</span>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#34d399"></span>Healthy 891</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#fbbf24"></span>Warning 247</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#f87171"></span>High Risk 146</span>
+          </div>
+        </div>
+
+        <div class="chart-card wide-chart">
+          <div class="chart-header">
+            <span class="chart-title">Weekly Churn Risk Trend</span>
+            <select class="chart-select">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+            </select>
+          </div>
+          <div class="sparkline-wrap">
+            <svg class="sparkline" viewBox="0 0 400 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="spark-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="spark-area" d="M0,70 L57,55 L114,62 L171,40 L228,48 L285,30 L342,35 L400,20 L400,100 L0,100Z"/>
+              <path class="spark-line" d="M0,70 L57,55 L114,62 L171,40 L228,48 L285,30 L342,35 L400,20"/>
+              <path class="spark-area red-area" d="M0,85 L57,80 L114,88 L171,75 L228,82 L285,78 L342,88 L400,92 L400,100 L0,100Z"/>
+              <path class="spark-line red-line" d="M0,85 L57,80 L114,88 L171,75 L228,82 L285,78 L342,88 L400,92"/>
+            </svg>
+            <div class="spark-labels">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Today</span>
+            </div>
+          </div>
+          <div class="spark-legend">
+            <span class="leg-item"><span class="leg-line" style="background:#6ee7b7"></span>Healthy</span>
+            <span class="leg-item"><span class="leg-line" style="background:#f87171"></span>High Risk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS PAGE -->
+    <section class="page" id="page-customers">
+      <div class="page-intro">
+        <h1 class="page-heading">Customers <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">Complete customer registry with health & usage signals</p>
+      </div>
+      <div class="table-controls">
+        <input class="table-search" type="text" placeholder="Search customers…" oninput="filterTable(this.value)" />
+        <div class="table-filters">
+          <select class="filter-select" onchange="filterByTier(this.value)">
+            <option value="">All Tiers</option>
+            <option>Enterprise</option>
+            <option>Professional</option>
+            <option>Starter</option>
+          </select>
+          <button class="export-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="customers-table">
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Region</th>
+              <th>Plan Tier</th>
+              <th>Devices</th>
+              <th>Tickets</th>
+              <th>Monthly Usage</th>
+              <th>NPS Score</th>
+              <th>Contract Expiry</th>
+              <th>Health Score</th>
+            </tr>
+          </thead>
+          <tbody id="customers-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HEALTH SCORE PAGE -->
+    <section class="page" id="page-health">
+      <div class="page-intro">
+        <h1 class="page-heading">Health Score <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">Customer health segmentation by engagement &amp; usage signals</p>
+      </div>
+      <div class="health-grid">
+        <div class="health-band healthy">
+          <div class="health-band-head">
+            <div class="health-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="health-band-title">Healthy</div>
+              <div class="health-band-range">Score 70 – 100</div>
+            </div>
+            <div class="health-band-count">891</div>
+          </div>
+          <div class="health-progress-bar"><div class="health-prog-fill" style="width:69%"></div></div>
+          <div class="health-band-rows" id="healthy-rows"></div>
+        </div>
+
+        <div class="health-band warning">
+          <div class="health-band-head">
+            <div class="health-icon-wrap warn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="health-band-title">Warning</div>
+              <div class="health-band-range">Score 40 – 69</div>
+            </div>
+            <div class="health-band-count">247</div>
+          </div>
+          <div class="health-progress-bar"><div class="health-prog-fill warn-fill" style="width:19%"></div></div>
+          <div class="health-band-rows" id="warning-rows"></div>
+        </div>
+
+        <div class="health-band risk">
+          <div class="health-band-head">
+            <div class="health-icon-wrap danger">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <div class="health-band-title">Risk</div>
+              <div class="health-band-range">Score 0 – 39</div>
+            </div>
+            <div class="health-band-count">146</div>
+          </div>
+          <div class="health-progress-bar"><div class="health-prog-fill risk-fill" style="width:11%"></div></div>
+          <div class="health-band-rows" id="risk-rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHURN PREDICTION PAGE -->
+    <section class="page" id="page-churn">
+      <div class="page-intro">
+        <h1 class="page-heading">Churn Prediction <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">ML-powered churn probability — updated daily at 03:00 UTC</p>
+      </div>
+      <div class="churn-grid">
+        <div class="churn-tier low">
+          <div class="churn-tier-header">
+            <div class="churn-badge low-badge">LOW RISK</div>
+            <div class="churn-count">968</div>
+          </div>
+          <div class="churn-meter">
+            <div class="churn-fill" style="width:75%;background:linear-gradient(90deg,#34d399,#6ee7b7)"></div>
+          </div>
+          <p class="churn-desc">Customers with stable usage patterns, high NPS, and low ticket volumes. Retention probability &gt; 90%.</p>
+          <div class="churn-rows" id="churn-low"></div>
+        </div>
+
+        <div class="churn-tier medium">
+          <div class="churn-tier-header">
+            <div class="churn-badge med-badge">MEDIUM RISK</div>
+            <div class="churn-count">170</div>
+          </div>
+          <div class="churn-meter">
+            <div class="churn-fill" style="width:40%;background:linear-gradient(90deg,#fbbf24,#fde68a)"></div>
+          </div>
+          <p class="churn-desc">Customers showing early warning signals — declining usage or rising tickets. Needs proactive outreach.</p>
+          <div class="churn-rows" id="churn-med"></div>
+        </div>
+
+        <div class="churn-tier high">
+          <div class="churn-tier-header">
+            <div class="churn-badge high-badge">HIGH RISK</div>
+            <div class="churn-count">146</div>
+          </div>
+          <div class="churn-meter">
+            <div class="churn-fill" style="width:90%;background:linear-gradient(90deg,#f87171,#fca5a5)"></div>
+          </div>
+          <p class="churn-desc">Customers with critical signals — low usage, negative NPS, multiple open tickets. Immediate intervention required.</p>
+          <div class="churn-rows" id="churn-high"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI QUERY ASSISTANT PAGE -->
+    <section class="page" id="page-ai">
+      <div class="page-intro">
+        <h1 class="page-heading">AI Query Assistant <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">Natural language interface to your customer data</p>
+      </div>
+
+      <div class="ai-container">
+        <div class="ai-search-area">
+          <div class="ai-input-wrap">
+            <span class="ai-input-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input class="ai-input" type="text" id="ai-input" placeholder="Ask something like: show high risk customers" />
+            <button class="ai-send-btn" onclick="handleAIQuery()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <div class="ai-suggestions">
+            <span class="ai-chip" onclick="setQuery('show high risk customers')">show high risk customers</span>
+            <span class="ai-chip" onclick="setQuery('contracts expiring this month')">contracts expiring this month</span>
+            <span class="ai-chip" onclick="setQuery('customers with NPS below 30')">customers with NPS below 30</span>
+            <span class="ai-chip" onclick="setQuery('top enterprise accounts by usage')">top enterprise accounts by usage</span>
+            <span class="ai-chip" onclick="setQuery('warning customers in APAC region')">warning customers in APAC</span>
+          </div>
+        </div>
+
+        <div class="ai-results" id="ai-results">
+          <div class="ai-placeholder">
+            <div class="ai-placeholder-icon">⬡</div>
+            <p>Ask a question about your customers in natural language. Results will appear here.</p>
+            <p class="ai-placeholder-sub">Connected to <span class="mono">Flask API /api/query</span> — ready</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY REPORT PAGE -->
+    <section class="page" id="page-report">
+      <div class="page-intro">
+        <h1 class="page-heading">Weekly Report <span class="heading-accent">↗</span></h1>
+        <p class="page-sub">Summary for week ending <span id="report-date"></span></p>
+      </div>
+
+      <div class="report-banner">
+        <div class="report-banner-inner">
+          <span class="report-badge">AUTO GENERATED</span>
+          <span class="report-text">Report generated via <span class="mono">/api/report/weekly</span> · Next refresh in <span id="countdown">6d 18h</span></span>
+        </div>
+        <button class="download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </button>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-card" style="--rc:#6ee7b7">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="rc-label">Total Customers</div>
+          <div class="rc-value">1,284</div>
+          <div class="rc-change up">+38 vs last week</div>
+        </div>
+        <div class="report-card" style="--rc:#34d399">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="rc-label">Healthy Customers</div>
+          <div class="rc-value">891</div>
+          <div class="rc-change up">+15 vs last week</div>
+        </div>
+        <div class="report-card" style="--rc:#fbbf24">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div>
+          <div class="rc-label">Warning Customers</div>
+          <div class="rc-value">247</div>
+          <div class="rc-change neutral">+6 vs last week</div>
+        </div>
+        <div class="report-card" style="--rc:#f87171">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg></div>
+          <div class="rc-label">High Risk Customers</div>
+          <div class="rc-value">146</div>
+          <div class="rc-change down">+12 vs last week</div>
+        </div>
+        <div class="report-card" style="--rc:#94a3b8">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="rc-label">Low Usage Customers</div>
+          <div class="rc-value">183</div>
+          <div class="rc-change down">+22 vs last week</div>
+        </div>
+        <div class="report-card" style="--rc:#a78bfa">
+          <div class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="rc-label">Contracts Expiring Soon</div>
+          <div class="rc-value">63</div>
+          <div class="rc-change down">Within 30 days</div>
+        </div>
+      </div>
+
+      <div class="report-notes">
+        <div class="notes-title">Key Observations</div>
+        <ul class="notes-list">
+          <li>High risk customers increased by <strong>12</strong> this week — primarily APAC Enterprise tier. Recommend immediate CSM outreach.</li>
+          <li><strong>63 contracts</strong> expire within 30 days. Renewal pipeline requires attention from the account management team.</li>
+          <li>Low usage accounts jumped to <strong>183</strong> — consider triggering automated re-engagement campaigns.</li>
+          <li>Overall health score improved marginally: healthy segment up by 15 accounts.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
